@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GUSTAVO HENRIQUE — O GIGANTE | Site Oficial • Turnê O Gigante Chegou</title>
+  <meta name="description" content="Site oficial de Gustavo Henrique — O Gigante. Turnê O Gigante Chegou, álbum inédito de 15 faixas by Lulu.Top, Piseiro e Forró em Sorocaba/SP e região com gestão AcordEco." />
+
+  <!-- Pré-carregamento imediato da vinheta para resposta rápida na abertura -->
+  <link rel="preload" as="audio" href="0)vinheta-gh.mp3" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fontes de impacto de arena (Bebas Neue, Cinzel e Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Ícones Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Cinzel', 'Inter', 'serif'],
+            arena: ['Bebas Neue', 'Impact', 'sans-serif'],
+          },
+          colors: {
+            stage: {
+              950: '#02050c',
+              900: '#060d1c',
+              800: '#0b1830',
+              700: '#13284d',
+            },
+            gold: {
+              200: '#fff3c4',
+              300: '#fde08d',
+              400: '#f5c25b',
+              500: '#d49b27',
+              600: '#9e6c0d',
+            }
+          },
+          boxShadow: {
+            goldGlow: '0 0 42px rgba(245, 194, 91, 0.36)',
+            goldIntense: '0 0 60px rgba(212, 155, 39, 0.5)',
+            stageCard: '0 28px 70px rgba(0, 0, 0, 0.78)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Estética de Grande Show / Arena Noturna com Holofotes e Ouro Metálico */
+    body {
+      background-color: #02050c;
+      color: #f8fafc;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse at 50% -10%, rgba(245, 194, 91, 0.24) 0%, transparent 55%),
+        radial-gradient(circle at 12% 22%, rgba(212, 155, 39, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(30, 64, 175, 0.28) 0%, transparent 45%),
+        linear-gradient(180deg, #02050c 0%, #050b18 45%, #02050c 100%);
+    }
+
+    /* Feixes de luz de palco (Spotlights) */
+    .stage-spotlights::before,
+    .stage-spotlights::after {
+      content: '';
+      position: absolute;
+      top: -120px;
+      width: 480px;
+      height: 760px;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(42px);
+      opacity: 0.42;
+    }
+
+    .stage-spotlights::before {
+      left: 4%;
+      background: conic-gradient(from 155deg at 50% 0%, transparent 0deg, rgba(245, 194, 91, 0.28) 22deg, transparent 44deg);
+      transform: rotate(-14deg);
+    }
+
+    .stage-spotlights::after {
+      right: 4%;
+      background: conic-gradient(from 165deg at 50% 0%, transparent 0deg, rgba(59, 130, 246, 0.26) 24deg, transparent 48deg);
+      transform: rotate(14deg);
+    }
+
+    .gold-foil-text {
+      background: linear-gradient(135deg, #fff8db 0%, #fde08d 26%, #d49b27 54%, #fff0b8 78%, #b67e12 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 22px rgba(212, 155, 39, 0.28));
+    }
+
+    .arena-headline {
+      letter-spacing: 0.04em;
+      text-shadow: 0 10px 35px rgba(0, 0, 0, 0.85);
+    }
+
+    .glass-monolith {
+      background: linear-gradient(155deg, rgba(11, 24, 48, 0.86) 0%, rgba(3, 8, 18, 0.95) 100%);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(245, 194, 91, 0.32);
+    }
+
+    .gold-hairline {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(245, 194, 91, 0.75) 50%, transparent 100%);
+    }
+
+    /* Faixa letreiro luminoso de turnê */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Ondas sonoras animadas para as faixas */
+    .eq-bar {
+      width: 4px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #fff0b8 0%, #d49b27 65%, #9a690d 100%);
+      transition: height 0.2s ease, opacity 0.2s ease;
+      height: 10px;
+      opacity: 0.45;
+    }
+
+    .wave-playing .eq-bar {
+      opacity: 1;
+      animation: eqBounce 0.72s ease-in-out infinite alternate;
+    }
+
+    .wave-playing .eq-bar:nth-child(2) { animation-delay: 0.1s; animation-duration: 0.58s; }
+    .wave-playing .eq-bar:nth-child(3) { animation-delay: 0.22s; animation-duration: 0.82s; }
+    .wave-playing .eq-bar:nth-child(4) { animation-delay: 0.08s; animation-duration: 0.55s; }
+
+    @keyframes eqBounce {
+      0% { height: 7px; }
+      100% { height: 34px; }
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.98); box-shadow: 0 0 0 0 rgba(245, 194, 91, 0.55); }
+      70% { transform: scale(1.015); box-shadow: 0 0 0 16px rgba(245, 194, 91, 0); }
+      100% { transform: scale(0.98); box-shadow: 0 0 0 0 rgba(245, 194, 91, 0); }
+    }
+
+    .gigante-pulse {
+      animation: pulseRing 2.4s infinite;
+    }
+
+    /* Moldura dourada de poster de turnê */
+    .poster-frame {
+      position: relative;
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.9),
+        0 0 45px rgba(212, 155, 39, 0.22),
+        inset 0 0 0 1px rgba(253, 224, 141, 0.4);
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #02050c; }
+    ::-webkit-scrollbar-thumb { background: #1e3a68; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #d49b27; }
+
+    /* Garante que âncoras (#topo, #repertorio, #palco, #contratacao) nunca fiquem sob o cabeçalho + letreiro fixo */
+    html,
+    section[id],
+    main[id],
+    footer[id] {
+      scroll-margin-top: 128px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-400 selection:text-stage-950">
+
+  <!-- Elemento de áudio dedicado da vinheta para evitar travamentos -->
+  <audio id="vinhetaAudio" src="0)vinheta-gh.mp3" preload="auto"></audio>
+
+  <!-- Barra de aviso / notificação não-bloqueante -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 max-w-md translate-y-24 opacity-0 pointer-events-none transition-all duration-300">
+    <div id="toastCard" class="flex items-start gap-3 rounded-2xl border border-gold-400/60 bg-stage-900/95 px-4 py-3.5 text-sm text-slate-100 shadow-2xl backdrop-blur-md">
+      <i id="toastIcon" class="fa-solid fa-circle-info mt-0.5 text-base text-gold-400"></i>
+      <div id="toastMessage" class="leading-snug">Mensagem do sistema</div>
+    </div>
+  </div>
+
+  <!-- Navegação Superior Cinematográfica -->
+  <header class="sticky top-0 z-40 border-b border-gold-400/25 bg-stage-950/90 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <a href="#topo" class="flex items-center gap-3.5 group">
+        <div class="relative flex h-11 w-11 items-center justify-center rounded-xl border border-gold-300/60 bg-gradient-to-br from-gold-300 via-gold-500 to-gold-600 font-display text-lg font-black text-stage-950 shadow-goldGlow">
+          GH
+        </div>
+        <div>
+          <span class="block font-display text-sm font-black tracking-[0.14em] text-white sm:text-base">
+            GUSTAVO HENRIQUE
+          </span>
+          <span class="block text-[10px] font-extrabold uppercase tracking-[0.28em] text-gold-400">
+            O GIGANTE • OFICIAL
+          </span>
+        </div>
+      </a>
+
+      <!-- Menu Desktop -->
+      <nav class="hidden items-center gap-7 text-xs font-extrabold uppercase tracking-[0.18em] text-slate-300 md:flex">
+        <a href="#topo" class="hover:text-gold-300 transition">A Turnê</a>
+        <a href="#repertorio" class="hover:text-gold-300 transition">Álbum 15 Faixas</a>
+        <a href="#palco" class="hover:text-gold-300 transition">O Show</a>
+        <a href="#contratacao" class="hover:text-gold-300 transition">Booking &amp; Shows</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#contratacao" class="rounded-xl border border-gold-300/60 bg-gradient-to-r from-gold-300 via-gold-500 to-gold-600 px-4 py-2.5 text-xs font-black uppercase tracking-[0.15em] text-stage-950 shadow-goldGlow transition hover:brightness-110 sm:px-5 sm:text-xs">
+          Contratar Show
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="Abrir menu" class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-gold-400/30 bg-stage-900/90 text-gold-300 hover:border-gold-400 md:hidden">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobileMenu" class="hidden border-t border-gold-500/20 bg-stage-950/98 px-4 py-4 md:hidden">
+      <div class="flex flex-col space-y-2.5 text-xs font-extrabold uppercase tracking-[0.16em] text-slate-200">
+        <a href="#topo" class="mobile-nav-link rounded-lg px-3 py-2.5 hover:bg-stage-800 hover:text-gold-400">Abertura do Show (0)vinheta-gh)</a>
+        <a href="#repertorio" class="mobile-nav-link rounded-lg px-3 py-2.5 hover:bg-stage-800 hover:text-gold-400">Álbum “O Gigante Chegou” (15 Faixas • Lulu.Top)</a>
+        <a href="#palco" class="mobile-nav-link rounded-lg px-3 py-2.5 hover:bg-stage-800 hover:text-gold-400">Experiência de Palco &amp; Vídeo</a>
+        <a href="#contratacao" class="mobile-nav-link rounded-lg px-3 py-2.5 hover:bg-stage-800 hover:text-gold-400">Contratantes &amp; AcordEco</a>
+      </div>
+    </div>
+    <!-- FAIXA LETREIRO LUMINOSO DE TURNÊ FIXA ABAIXO DO CABEÇALHO (MARQUEE) -->
+    <div class="overflow-hidden border-t border-gold-400/30 bg-gradient-to-r from-stage-950 via-stage-800 to-stage-950 py-2.5 shadow-lg">
+      <div class="marquee-track flex items-center gap-8 text-xs font-black uppercase tracking-[0.28em] text-gold-300 sm:text-sm">
+        <span>★ GUSTAVO HENRIQUE — O GIGANTE</span>
+        <span class="text-white">TURNÊ “O GIGANTE CHEGOU”</span>
+        <span>★ ÁLBUM INÉDITO COM 15 FAIXAS BY LULU.TOP</span>
+        <span class="text-white">BLOQUEIA, BLOQUEIA • SEM BAFÔMETRO • IMPOSTO DE GOSTOSURA</span>
+        <span>★ GESTÃO &amp; SHOWS: ACORDECO</span>
+        <span>★ GUSTAVO HENRIQUE — O GIGANTE</span>
+        <span class="text-white">TURNÊ “O GIGANTE CHEGOU”</span>
+        <span>★ ÁLBUM INÉDITO COM 15 FAIXAS BY LULU.TOP</span>
+        <span class="text-white">BLOQUEIA, BLOQUEIA • SEM BAFÔMETRO • IMPOSTO DE GOSTOSURA</span>
+        <span>★ GESTÃO &amp; SHOWS: ACORDECO</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo" class="stage-spotlights relative">
+    <!-- HERO DE ARENA: PRESENÇA DE ESTRELA NACIONAL -->
+    <section class="relative z-10 overflow-hidden pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-14 lg:pb-20">
+      <div class="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+
+        <!-- Coluna Direita (Poster Oficial de Turnê + Botões de Áudio + Direção e Composição) -->
+        <div class="order-1 lg:col-span-5 lg:order-2 space-y-5">
+          <div class="poster-frame overflow-hidden rounded-[2rem] border border-gold-300/45 bg-stage-900 p-2.5">
+            <div class="relative overflow-hidden rounded-[1.55rem] bg-stage-950">
+              <img
+                src="GH-Capa-01.jpg"
+                onerror="if(!this.dataset.pngTried){this.dataset.pngTried='1';this.src='GH-Capa-01.png';}else{this.onerror=null;this.src='https://placehold.co/720x960/060d1c/f5c25b?text=O+GIGANTE%0AGUSTAVO+HENRIQUE';}"
+                alt="Gustavo Henrique — O Gigante em apresentação ao vivo"
+                class="h-[460px] w-full object-cover object-top transition duration-700 hover:scale-[1.03] sm:h-[520px]"
+              />
+              <!-- Vinheta escura cinematográfica de capa de álbum -->
+              <div class="absolute inset-0 bg-gradient-to-t from-stage-950 via-stage-950/30 to-transparent"></div>
+              <div class="absolute inset-0 ring-1 ring-inset ring-gold-300/25 rounded-[1.55rem]"></div>
+
+              <!-- Selos superiores estilo capa de lançamento -->
+              <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+                <span class="rounded-full border border-gold-300/50 bg-stage-950/85 px-3.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.2em] text-gold-200 backdrop-blur-md">
+                  @gustavohenrique.ogigante
+                </span>
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-gold-300 to-gold-500 px-3.5 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-stage-950 shadow-lg">
+                  <span class="h-1.5 w-1.5 rounded-full bg-stage-950 animate-ping"></span>
+                  TURNÊ OFICIAL
+                </span>
+              </div>
+
+              <!-- Assinatura de capa na base da foto -->
+              <div class="absolute bottom-0 left-0 right-0 p-6">
+                <div class="gold-hairline mb-3.5"></div>
+                <p class="text-[11px] font-extrabold uppercase tracking-[0.26em] text-gold-300">
+                  “PODE AUMENTAR O SOM PORQUE O GIGANTE CHEGOU!”
+                </p>
+                <p class="mt-1.5 font-arena text-3xl tracking-wider text-white sm:text-4xl">
+                  GUSTAVO HENRIQUE • O GIGANTE
+                </p>
+                <p class="mt-0.5 text-xs font-semibold uppercase tracking-[0.18em] text-slate-300">
+                  ÁLBUM INÉDITO • 15 FAIXAS • BY LULU.TOP
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botões de Abertura do Show e Álbum Completo entre a imagem e Direção & Composição -->
+          <div class="flex flex-col gap-3">
+            <button id="heroVinhetaBtn" type="button" aria-pressed="false" data-state="stopped" class="gigante-pulse inline-flex w-full items-center justify-center gap-3 rounded-2xl border border-gold-200/70 bg-gradient-to-r from-gold-300 via-gold-500 to-gold-600 px-6 py-4 text-sm font-black uppercase tracking-[0.14em] text-stage-950 shadow-goldIntense transition hover:brightness-110">
+              <i id="heroVinhetaIcon" class="fa-solid fa-play text-base"></i>
+              <span id="heroVinhetaLabel">Ouvir a Abertura do Show</span>
+            </button>
+
+            <a href="#repertorio" class="inline-flex w-full items-center justify-center gap-3 rounded-2xl border border-gold-400/45 bg-stage-900/90 px-6 py-4 text-sm font-extrabold uppercase tracking-[0.14em] text-white shadow-lg transition hover:border-gold-300 hover:bg-stage-800">
+              <i class="fa-solid fa-compact-disc text-gold-400 text-base"></i>
+              <span>OUVIR O ÁLBUM COMPLETO</span>
+            </a>
+          </div>
+
+          <!-- Créditos Oficiais de Produção & Agenciamento -->
+          <div class="glass-monolith rounded-2xl p-4 sm:p-5 shadow-stageCard space-y-3 text-sm text-slate-200">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-gold-300">
+                <i class="fa-solid fa-crown text-gold-400"></i>
+                DIREÇÃO &amp; COMPOSIÇÃO
+              </span>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <a href="https://www.lulutop.com.br" target="_blank" rel="noopener noreferrer" class="font-extrabold text-white underline decoration-gold-400/70 hover:text-gold-300">
+                  Lulu.Top
+                </a>
+                <a href="https://www.lulutop.com.br" target="_blank" rel="noopener noreferrer" class="font-extrabold text-white underline decoration-gold-400/70 hover:text-gold-300">
+                  www.lulutop.com.br
+                </a>
+              </div>
+            </div>
+            <div class="gold-hairline opacity-40"></div>
+            <p class="flex flex-wrap items-center justify-between gap-3">
+              <span class="flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.16em] text-gold-300">
+                <i class="fa-solid fa-gem text-gold-400"></i>
+                GESTÃO &amp; BOOKING
+              </span>
+              <a href="https://www.acordeco.com.br" target="_blank" rel="noopener noreferrer" class="font-extrabold text-white underline decoration-gold-400/70 hover:text-gold-300">
+                AcordEco • www.acordeco.com.br
+              </a>
+            </p>
+          </div>
+        </div>
+
+        <!-- Coluna Esquerda: Título Monumental + Credenciais + Press Release Subido -->
+        <div class="order-2 lg:col-span-7 lg:order-1 space-y-5 text-center lg:text-left">
+          <!-- Eyebrow de Lançamento -->
+          <div class="inline-flex items-center gap-2.5 rounded-full border border-gold-300/40 bg-gold-500/10 px-4 py-1.5 text-[11px] font-black uppercase tracking-[0.26em] text-gold-300">
+            <i class="fa-solid fa-star text-gold-400"></i>
+            <span>LANÇAMENTO NACIONAL • PISEIRO &amp; FORRÓ DE ARENA</span>
+          </div>
+
+          <!-- Tipografia Monumental -->
+          <div>
+            <h1 class="arena-headline font-arena text-6xl leading-[0.92] text-white sm:text-7xl lg:text-[5.5rem]">
+              O GIGANTE <span class="gold-foil-text">CHEGOU</span>
+            </h1>
+            <div class="mt-2 flex flex-col items-center gap-2 sm:flex-row sm:justify-center lg:justify-start">
+              <span class="font-display text-2xl font-black uppercase tracking-[0.22em] text-white sm:text-3xl">
+                GUSTAVO HENRIQUE
+              </span>
+              <span class="hidden text-gold-400 sm:inline">•</span>
+              <span class="rounded-md border border-gold-400/40 bg-stage-900 px-2.5 py-0.5 text-[11px] font-black uppercase tracking-[0.2em] text-gold-300">
+                O GIGANTE
+              </span>
+            </div>
+          </div>
+
+          <!-- Números / Credenciais de Impacto (Barra de Autoridade) -->
+          <div class="grid grid-cols-3 gap-3 rounded-2xl border border-gold-400/30 bg-stage-900/80 p-4 text-center shadow-lg">
+            <div>
+              <span class="block font-arena text-3xl tracking-wider text-gold-300 sm:text-4xl">15</span>
+              <span class="block text-[10px] font-extrabold uppercase tracking-[0.18em] text-slate-300 sm:text-xs">Músicas Inéditas</span>
+            </div>
+            <div class="border-x border-gold-400/20">
+              <span class="block font-arena text-3xl tracking-wider text-white sm:text-4xl">100%</span>
+              <span class="block text-[10px] font-extrabold uppercase tracking-[0.18em] text-slate-300 sm:text-xs">Energia de Palco</span>
+            </div>
+            <div>
+              <span class="block font-arena text-3xl tracking-wider text-gold-300 sm:text-4xl">VIP</span>
+              <span class="block text-[10px] font-extrabold uppercase tracking-[0.18em] text-slate-300 sm:text-xs">Produção AcordEco</span>
+            </div>
+          </div>
+
+          <!-- Press Release / Bio Artística de Grande Palco (Subido logo abaixo das credenciais) -->
+          <div class="glass-monolith rounded-2xl p-5 text-left shadow-stageCard space-y-3.5 text-[15px] leading-relaxed text-slate-200 sm:p-6 sm:text-base">
+            <div class="flex items-center justify-between border-b border-gold-400/25 pb-2.5">
+              <p class="text-xs font-black uppercase tracking-[0.2em] text-gold-300">
+                GUSTAVO HENRIQUE — O GIGANTE
+              </p>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">SOROCABA/SP • BRASIL</span>
+            </div>
+            <p class="font-extrabold text-gold-200 text-base sm:text-lg">
+              O Gigante Chegou. E veio para marcar seu espaço na música!
+            </p>
+            <p>
+              Gustavo Henrique, artisticamente conhecido como <strong class="text-white">“O Gigante”</strong>, chega ao cenário musical com uma identidade forte, uma voz de tonalidade incrível, timbre expressivo e presença de palco marcante, trazendo uma performance que combina energia, carisma e conexão com o público. Com uma proposta musical que combina a força do <strong class="text-white">piseiro com a modernidade do forró contemporâneo</strong>.
+            </p>
+            <p class="font-extrabold text-gold-300">
+              O GIGANTE CHEGOU! Uma voz que impõe presença, um ritmo que contagia e um espetáculo que não passa despercebido.
+            </p>
+            <p>
+              O álbum de estreia, <strong class="text-white">“O Gigante Chegou”</strong>, reúne <strong class="text-white">15 faixas inéditas</strong>, assinadas pela compositora e diretora artística <strong class="text-gold-300"><a href="https://www.lulutop.com.br" target="_blank" rel="noopener noreferrer" class="underline decoration-gold-400/60 hover:text-white">Lulu.Top</a></strong>, com destaque para dois grandes momentos do repertório: <em class="text-white font-bold">“Bloqueia, Bloqueia”</em>, com seu ritmo contagiante e refrão marcante, e <em class="text-white font-bold">“Hoje, a Versão de Amanhã”</em>, uma composição envolvente que combina emoção, identidade e personalidade musical.
+            </p>
+            <p>
+              Mais do que apresentar um novo artista, o projeto <strong class="text-white">O Gigante Chegou</strong> nasce com uma proposta clara: construir uma identidade musical, conquistar o público e transformar cada palco em uma experiência inesquecível.
+            </p>
+            <p class="border-t border-gold-400/25 pt-3">
+              À frente do projeto está a marca <strong class="text-gold-300">“O Gigante Chegou”</strong>, que reúne direção artística, planejamento estratégico e desenvolvimento de carreira, com gestão conduzida pela <strong class="text-gold-300"><a href="https://www.acordeco.com.br" target="_blank" rel="noopener noreferrer" class="underline decoration-gold-400/60 hover:text-white">AcordEco — Onde o Talento Ecoa</a></strong>, sediada em <strong class="text-white">Sorocaba/SP</strong> e responsável pelo posicionamento e expansão do projeto no mercado musical.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- SEÇÃO 2: ÁLBUM EXCLUSIVO DE 15 FAIXAS (LULU.TOP) -->
+    <section id="repertorio" class="relative z-10 scroll-mt-20 py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 flex flex-col justify-between gap-4 border-b border-gold-400/20 pb-6 md:flex-row md:items-end">
+          <div>
+            <span class="text-xs font-black uppercase tracking-[0.24em] text-gold-400 sm:text-sm">
+              DISCOGRAFIA OFICIAL • DIREÇÃO ARTÍSTICA <a href="https://www.lulutop.com.br" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">LULU.TOP</a>
+            </span>
+            <h2 class="mt-1.5 font-arena text-4xl leading-[0.98] tracking-wider text-white sm:text-6xl">
+              <span class="block">ÁLBUM “O GIGANTE CHEGOU”</span>
+              <span class="block gold-foil-text">15 FAIXAS EXCLUSIVAS</span>
+            </h2>
+            <p class="mt-2 max-w-2xl text-sm text-slate-300 sm:text-base">
+              Ouça as faixas oficiais do álbum <strong class="text-white">“O Gigante Chegou”</strong>. Clique no play para reproduzir cada música diretamente no site.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 text-xs font-extrabold uppercase tracking-wider">
+            <span class="rounded-full border border-gold-300/50 bg-gold-500/15 px-4 py-2 text-gold-200">
+              <i class="fa-solid fa-compact-disc mr-1.5"></i>15 Faixas Inéditas
+            </span>
+            <span class="rounded-full border border-gold-400/30 bg-stage-900 px-4 py-2 text-slate-200">
+              Produção Executiva AcordEco
+            </span>
+          </div>
+        </div>
+
+        <!-- Lista das 15 Faixas -->
+        <div id="tracklistGrid" class="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <!-- Renderizado via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3: EXPERIÊNCIA AO VIVO & VÍDEO OFICIAL -->
+    <section id="palco" class="relative z-10 scroll-mt-20 py-14 sm:py-18">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="glass-monolith rounded-[2rem] p-6 sm:p-10 lg:p-12 shadow-stageCard">
+          <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+
+            <!-- Área de Vídeo / Showcase de Palco -->
+            <div class="lg:col-span-7">
+              <div id="videoStageBox" class="relative overflow-hidden rounded-2xl border border-gold-300/45 bg-stage-950 aspect-video shadow-2xl">
+                <div id="videoPosterOverlay" class="relative flex h-full w-full flex-col justify-between p-5 sm:p-8 bg-gradient-to-br from-stage-800 via-stage-950 to-black">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-2 rounded-full border border-gold-400/50 bg-stage-900/90 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-gold-300">
+                      <i class="fa-brands fa-youtube text-red-500 text-sm"></i>
+                      @gustavohenrique.ogigante
+                    </span>
+                    <span class="rounded-full bg-gold-500/20 border border-gold-400/40 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-gold-200">
+                      Palco Oficial
+                    </span>
+                  </div>
+
+                  <div class="my-auto text-center space-y-3.5 py-4">
+                    <button id="launchStagePreviewBtn" type="button" class="mx-auto flex h-18 w-18 h-16 w-16 items-center justify-center rounded-full border border-gold-200 bg-gradient-to-br from-gold-300 via-gold-500 to-gold-600 text-stage-950 shadow-goldIntense transition hover:scale-105">
+                      <i class="fa-solid fa-play text-2xl ml-1"></i>
+                    </button>
+                    <h3 class="font-arena text-3xl tracking-wider text-white sm:text-4xl">
+                      SHOW AO VIVO &amp; BASTIDORES DA TURNÊ
+                    </h3>
+                    <p class="mx-auto max-w-lg text-xs text-slate-300 sm:text-sm">
+                      Conecte o vídeo oficial do YouTube no campo abaixo para exibir o clipe ou show completo diretamente na vitrine do artista.
+                    </p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-2 border-t border-gold-400/20 pt-3 text-xs text-slate-400">
+                    <span class="font-semibold text-slate-300">Sorocaba/SP e Região</span>
+                    <span class="font-extrabold tracking-wider text-gold-400">#OGIGANTECHEGOU</span>
+                  </div>
+                </div>
+
+                <div id="youtubeEmbedContainer" class="hidden h-full w-full"></div>
+              </div>
+
+              <!-- Seletor rápido de URL/ID de vídeo do YouTube -->
+              <div class="mt-4 flex flex-col gap-2.5 sm:flex-row">
+                <input
+                  id="youtubeUrlInput"
+                  type="text"
+                  placeholder="Cole aqui o link ou ID do vídeo do YouTube (ex: https://youtu.be/...)"
+                  class="flex-1 rounded-xl border border-slate-700 bg-stage-950/90 px-4 py-3 text-xs text-white placeholder-slate-500 focus:border-gold-400 focus:outline-none sm:text-sm"
+                />
+                <button id="loadYoutubeBtn" type="button" class="inline-flex items-center justify-center gap-2 rounded-xl border border-gold-400/50 bg-gold-500/20 px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-gold-200 transition hover:bg-gold-500 hover:text-stage-950 sm:text-sm">
+                  <i class="fa-brands fa-youtube"></i>
+                  <span>Carregar Vídeo</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Destaques da Performance -->
+            <div class="lg:col-span-5 space-y-5">
+              <span class="text-xs font-black uppercase tracking-[0.24em] text-gold-400">
+                ESPETÁCULO &amp; PRESENÇA DE ARENA
+              </span>
+              <h3 class="font-arena text-4xl leading-none tracking-wider text-white sm:text-5xl">
+                FEITO PARA LEVANTAR <span class="gold-foil-text">CASA CHEIA</span>
+              </h3>
+              <p class="text-sm leading-relaxed text-slate-300 sm:text-base">
+                Com transições dinâmicas entre piseiro envolvente, forró de pista e as 15 faixas inéditas de <strong class="text-white"><a href="https://www.lulutop.com.br" target="_blank" rel="noopener noreferrer" class="underline decoration-gold-400/60 hover:text-gold-300">Lulu.Top</a></strong> no álbum <strong class="text-white">“O Gigante Chegou”</strong>, o show de <strong class="text-gold-300">Gustavo Henrique — O Gigante</strong> entrega impacto visual, carisma e engajamento imediato.
+              </p>
+
+              <ul class="space-y-3.5 text-sm text-slate-200">
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-crown mt-1 text-gold-400"></i>
+                  <span><strong>Abertura Cinematográfica:</strong> Vinheta oficial <em>0)vinheta-gh</em> prepara o público antes da entrada no palco.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-fire mt-1 text-gold-400"></i>
+                  <span><strong>Repertório de Alto Giro:</strong> Hits como <em>Bloqueia, Bloqueia</em>, <em>Sem Bafômetro</em>, <em>Fiscal ou Fã</em>, <em>Imposto de Gostosura</em> e <em>A Dona do Xote</em>.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-sliders mt-1 text-gold-400"></i>
+                  <span><strong>Estrutura Escalável:</strong> Formatos adaptáveis para casas de show, rodeios, festas municipais e eventos privados.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 4: CONTRATANTES & GESTÃO ACORDECO -->
+    <section id="contratacao" class="relative z-10 scroll-mt-20 py-14 pb-24 sm:py-18 sm:pb-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+
+          <!-- Coluna Esquerda: Escritório & Agenciamento -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="glass-monolith rounded-[2rem] p-6 sm:p-8">
+              <span class="text-xs font-black uppercase tracking-[0.24em] text-gold-400">
+                ESCRITÓRIO &amp; AGENCIAMENTO OFICIAL
+              </span>
+              <h2 class="mt-2 font-arena text-4xl leading-none tracking-wider text-white sm:text-5xl">
+                ACORDECO • <span class="gold-foil-text">SOROCABA/SP</span>
+              </h2>
+              <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+                A <strong class="font-bold text-white">AcordEco (Onde o Talento Ecoa)</strong> conduz a gestão artística, o posicionamento de mercado e a comercialização oficial da turnê de <strong class="font-bold text-gold-300">Gustavo Henrique — O Gigante</strong>.
+              </p>
+
+              <!-- Bloco Destaque AcordEco & Lulu.Top -->
+              <div class="mt-6 rounded-2xl border border-gold-400/35 bg-stage-950/90 p-5 space-y-4 text-xs sm:text-sm text-slate-200">
+                <div>
+                  <span class="block text-[10px] font-black uppercase tracking-[0.2em] text-gold-400">
+                    Escritório Oficial AcordEco
+                  </span>
+                  <a href="https://www.acordeco.com.br" target="_blank" rel="noopener noreferrer" class="mt-1 inline-block font-extrabold text-white underline decoration-gold-400/60 hover:text-gold-300">
+                    www.acordeco.com.br
+                  </a>
+                </div>
+                <div class="gold-hairline opacity-35"></div>
+                <div>
+                  <span class="block text-[10px] font-black uppercase tracking-[0.2em] text-gold-400">
+                    Lulu.Top — Composições &amp; Direção Artística
+                  </span>
+                  <p class="mt-1.5 text-xs leading-relaxed text-slate-300 sm:text-[13px]">
+                    <strong class="font-bold text-white">Lulu.Top</strong> assina as 15 composições inéditas e a direção artística do álbum <strong class="font-bold text-white">“O Gigante Chegou”</strong>, entregando refrões marcantes e identidade de grande show.
+                  </p>
+                  <a href="https://www.lulutop.com.br" target="_blank" rel="noopener noreferrer" class="mt-2 inline-block font-extrabold text-gold-300 underline decoration-gold-400/60 hover:text-white">
+                    www.lulutop.com.br
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Canais Oficiais -->
+            <div class="glass-monolith rounded-2xl p-5 space-y-3 text-xs sm:text-sm text-slate-300">
+              <p class="flex items-center gap-3">
+                <i class="fa-solid fa-globe text-gold-400 w-4"></i>
+                <span>Portal Oficial: <a href="https://www.ogigantegustavohenrique.com.br" target="_blank" rel="noopener noreferrer" class="font-bold text-white underline decoration-gold-400/50 hover:text-gold-300">www.ogigantegustavohenrique.com.br</a></span>
+              </p>
+              <p class="flex items-center gap-3">
+                <i class="fa-solid fa-music text-gold-400 w-4"></i>
+                <span>Composições: <a href="https://www.lulutop.com.br" target="_blank" rel="noopener noreferrer" class="font-bold text-white underline decoration-gold-400/50 hover:text-gold-300">www.lulutop.com.br</a></span>
+              </p>
+              <p class="flex items-center gap-3">
+                <i class="fa-solid fa-handshake text-gold-400 w-4"></i>
+                <span>Booking: <a href="https://www.acordeco.com.br" target="_blank" rel="noopener noreferrer" class="font-bold text-white underline decoration-gold-400/50 hover:text-gold-300">www.acordeco.com.br</a></span>
+              </p>
+              <p class="flex items-center gap-3">
+                <i class="fa-brands fa-instagram text-gold-400 w-4"></i>
+                <span>Redes Oficiais: <strong class="text-white">@gustavohenrique.ogigante</strong></span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Reserva de Datas & Proposta Comercial -->
+          <div class="lg:col-span-7">
+            <div class="glass-monolith rounded-[2rem] p-6 sm:p-9 shadow-stageCard">
+              <span class="text-xs font-black uppercase tracking-[0.24em] text-gold-400">
+                AGENDA DE SHOWS &amp; CONTRATAÇÕES
+              </span>
+              <h3 class="mt-1.5 font-arena text-4xl tracking-wider text-white sm:text-5xl">
+                RESERVE UMA DATA DA TURNÊ
+              </h3>
+              <p class="mt-2 text-sm text-slate-300">
+                Envie os dados do evento para receber a proposta comercial e copiar a mensagem formatada para atendimento imediato via WhatsApp pela <strong class="text-white">AcordEco</strong>.
+              </p>
+
+              <form id="bookingForm" action="https://formspree.io/f/xnpvjvdg" method="POST" class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <input type="hidden" name="_subject" value="Nova Proposta de Show — Gustavo Henrique (O Gigante Chegou)" />
+                <input type="hidden" name="origem_pagina" value="Gustavo Henrique — O Gigante (gustavo-henrique)" />
+                <div>
+                  <label for="contractorName" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-gold-200">
+                    Seu Nome / Contratante
+                  </label>
+                  <input id="contractorName" name="contratante" type="text" required placeholder="Ex: Arena Central / Marcos" class="w-full rounded-xl border border-slate-700 bg-stage-950/90 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-gold-400 focus:outline-none" />
+                </div>
+
+                <div>
+                  <label for="contractorPhone" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-gold-200">
+                    WhatsApp de Contato
+                  </label>
+                  <input id="contractorPhone" name="whatsapp" type="tel" required placeholder="(15) 99999-9999" class="w-full rounded-xl border border-slate-700 bg-stage-950/90 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-gold-400 focus:outline-none" />
+                </div>
+
+                <div>
+                  <label for="contractorEmail" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-gold-200">
+                    E-mail Corporativo
+                  </label>
+                  <input id="contractorEmail" name="email" type="email" required placeholder="contato@empresa.com.br" class="w-full rounded-xl border border-slate-700 bg-stage-950/90 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-gold-400 focus:outline-none" />
+                </div>
+
+                <div>
+                  <label for="eventCity" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-gold-200">
+                    Cidade / Estado
+                  </label>
+                  <input id="eventCity" name="cidade_uf" type="text" required placeholder="Ex: Sorocaba/SP ou Campinas/SP" class="w-full rounded-xl border border-slate-700 bg-stage-950/90 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-gold-400 focus:outline-none" />
+                </div>
+
+                <div>
+                  <label for="eventDate" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-gold-200">
+                    Data Pretendida
+                  </label>
+                  <input id="eventDate" name="data_pretendida" type="date" class="w-full rounded-xl border border-slate-700 bg-stage-950/90 px-4 py-3 text-sm text-white focus:border-gold-400 focus:outline-none" />
+                </div>
+
+                <div>
+                  <label for="eventFormat" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-gold-200">
+                    Formato do Evento
+                  </label>
+                  <select id="eventFormat" name="formato_evento" class="w-full rounded-xl border border-slate-700 bg-stage-950/90 px-4 py-3 text-sm text-white focus:border-gold-400 focus:outline-none">
+                    <option value="Casa de Show / Balada / Bar">Casa de Show / Balada / Bar</option>
+                    <option value="Rodeio / Festa Regional / Evento Público">Rodeio / Festa Regional / Evento Público</option>
+                    <option value="Evento Privado / Confraternização / Corporativo">Evento Privado / Confraternização / Corporativo</option>
+                    <option value="Parceria / Patrocínio / Divulgação">Parceria / Patrocínio / Divulgação</option>
+                  </select>
+                </div>
+
+                <div class="sm:col-span-2">
+                  <label for="eventNotes" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-gold-200">
+                    Detalhes da Produção
+                  </label>
+                  <textarea id="eventNotes" name="observacoes" rows="3" placeholder="Público estimado, estrutura de som e iluminação disponível ou horário desejado..." class="w-full rounded-xl border border-slate-700 bg-stage-950/90 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-gold-400 focus:outline-none"></textarea>
+                </div>
+
+                <div class="sm:col-span-2 flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
+                  <button id="submitBookingBtn" type="submit" class="inline-flex flex-1 items-center justify-center gap-2.5 rounded-2xl border border-gold-200/60 bg-gradient-to-r from-gold-300 via-gold-500 to-gold-600 px-6 py-4 text-sm font-black uppercase tracking-[0.14em] text-stage-950 shadow-goldGlow transition hover:brightness-110">
+                    <i id="submitBookingIcon" class="fa-solid fa-paper-plane"></i>
+                    <span id="submitBookingLabel">Solicitar Proposta e Copiar</span>
+                  </button>
+                  <button id="clearProposalBtn" type="button" class="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-700 bg-stage-900 px-5 py-4 text-xs font-extrabold uppercase tracking-wider text-slate-300 transition hover:border-gold-400/50 hover:text-white">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span>Limpar</span>
+                  </button>
+                </div>
+              </form>
+
+              <!-- Prévia da Mensagem Gerada -->
+              <div id="proposalOutputWrap" class="mt-6 hidden rounded-2xl border border-gold-400/40 bg-stage-950/95 p-4">
+                <div class="mb-2 flex items-center justify-between">
+                  <span class="text-xs font-black uppercase tracking-wider text-gold-300">
+                    Mensagem Pronta para Enviar no WhatsApp
+                  </span>
+                  <button id="copyAgainBtn" type="button" class="text-xs font-extrabold text-gold-300 underline hover:text-white">
+                    Copiar novamente
+                  </button>
+                </div>
+                <pre id="proposalText" class="whitespace-pre-wrap font-sans text-xs leading-relaxed text-slate-200 sm:text-sm"></pre>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé Monumental -->
+  <footer class="border-t border-gold-400/25 bg-stage-950 py-10 text-center text-xs text-slate-400 sm:text-sm">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-between gap-4 sm:flex-row">
+      <p>
+        <strong class="font-display tracking-wider text-white">GUSTAVO HENRIQUE — O GIGANTE</strong> • Turnê “O Gigante Chegou” • <a href="https://www.lulutop.com.br" target="_blank" rel="noopener noreferrer" class="underline hover:text-gold-300">Lulu.Top</a>
+      </p>
+      <p>
+        Gestão <strong class="text-gold-400"><a href="https://www.acordeco.com.br" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">AcordEco</a></strong> • Sorocaba/SP • <span class="text-slate-200">www.ogigantegustavohenrique.com.br</span>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. REPERTÓRIO OFICIAL — ÁLBUM "O GIGANTE CHEGOU" (15 FAIXAS)
+      // =========================================================================
+      const albumTitle = 'O Gigante Chegou';
+      const tracks = [
+        {
+          num: '01',
+          title: 'Bloqueia, Bloqueia',
+          tag: `Faixa 01 • ${albumTitle} • Lulu.Top`,
+          duration: '03:05',
+          freq: 110.0,
+          featured: true,
+          pending: false,
+          audioFile: '01) Bloqueia, Bloqueia.mp3',
+          fallbackFiles: [
+            'Bloqueia, Bloqueia.mp3',
+            '01 - Bloqueia, Bloqueia.mp3',
+            'bloqueia-bloqueia.mp3',
+            'bloqueia_bloqueia.mp3'
+          ]
+        },
+        {
+          num: '02',
+          title: 'Sem Bafômetro',
+          tag: `Faixa 02 • ${albumTitle} • Lulu.Top`,
+          duration: '02:58',
+          freq: 123.47,
+          featured: true,
+          pending: false,
+          audioFile: '02) Sem Bafômetro.mp3',
+          fallbackFiles: [
+            '02) Sem Bafometro.mp3',
+            'Sem Bafômetro.mp3',
+            'Sem Bafometro.mp3',
+            'sem-bafometro.mp3'
+          ]
+        },
+        {
+          num: '03',
+          title: 'Spoiler Ativado',
+          tag: `Faixa 03 • ${albumTitle} • Lulu.Top`,
+          duration: '03:12',
+          freq: 130.81,
+          featured: false,
+          pending: false,
+          audioFile: '03) Spoiler Ativado.mp3',
+          fallbackFiles: [
+            'Spoiler Ativado.mp3',
+            'spoiler-ativado.mp3',
+            'spoiler_ativado.mp3'
+          ]
+        },
+        {
+          num: '04',
+          title: 'Ciscando Na Culpa',
+          tag: `Faixa 04 • ${albumTitle} • Lulu.Top`,
+          duration: '03:02',
+          freq: 146.83,
+          featured: false,
+          pending: false,
+          audioFile: '04) Ciscando Na Culpa.mp3',
+          fallbackFiles: [
+            'Ciscando Na Culpa.mp3',
+            'ciscando-na-culpa.mp3',
+            'ciscando_na_culpa.mp3'
+          ]
+        },
+        {
+          num: '05',
+          title: 'Mais Um Pouco',
+          tag: `Faixa 05 • ${albumTitle} • Lulu.Top`,
+          duration: '02:56',
+          freq: 110.0,
+          featured: true,
+          pending: false,
+          audioFile: '05) Mais Um Pouco.mp3',
+          fallbackFiles: [
+            'Mais Um Pouco.mp3',
+            'mais-um-pouco.mp3',
+            'mais_um_pouco.mp3'
+          ]
+        },
+        {
+          num: '06',
+          title: 'Linha Fina',
+          tag: `Faixa 06 • ${albumTitle} • Lulu.Top`,
+          duration: '03:09',
+          freq: 123.47,
+          featured: true,
+          pending: false,
+          audioFile: '06) Linha Fina.mp3',
+          fallbackFiles: [
+            'Linha Fina.mp3',
+            'linha-fina.mp3',
+            'linha_fina.mp3'
+          ]
+        },
+        {
+          num: '07',
+          title: 'Fiscal ou Fã',
+          tag: `Faixa 07 • ${albumTitle} • Lulu.Top`,
+          duration: '03:04',
+          freq: 130.81,
+          featured: false,
+          pending: false,
+          audioFile: '07) Fiscal ou Fã.mp3',
+          fallbackFiles: [
+            '07) Fiscal ou Fa.mp3',
+            'Fiscal ou Fã.mp3',
+            'Fiscal ou Fa.mp3',
+            'fiscal-ou-fa.mp3'
+          ]
+        },
+        {
+          num: '08',
+          title: 'Imposto de Gostosura',
+          tag: `Faixa 08 • ${albumTitle} • Lulu.Top`,
+          duration: '03:07',
+          freq: 146.83,
+          featured: true,
+          pending: false,
+          audioFile: '08) Imposto de Gostosura.mp3',
+          fallbackFiles: [
+            'Imposto de Gostosura.mp3',
+            'imposto-de-gostosura.mp3',
+            'imposto_de_gostosura.mp3'
+          ]
+        },
+        {
+          num: '09',
+          title: 'Pendurado no Amor',
+          tag: `Faixa 09 • ${albumTitle} • Lulu.Top`,
+          duration: '03:16',
+          freq: 110.0,
+          featured: false,
+          pending: false,
+          audioFile: '09) Pendurado no Amor.mp3',
+          fallbackFiles: [
+            'Pendurado no Amor.mp3',
+            'pendurado-no-amor.mp3',
+            'pendurado_no_amor.mp3'
+          ]
+        },
+        {
+          num: '10',
+          title: 'A Dona do Xote',
+          tag: `Faixa 10 • ${albumTitle} • Lulu.Top`,
+          duration: '03:18',
+          freq: 123.47,
+          featured: false,
+          pending: false,
+          audioFile: '10) A Dona do Xote.mp3',
+          fallbackFiles: [
+            'A Dona do Xote.mp3',
+            'a-dona-do-xote.mp3',
+            'a_dona_do_xote.mp3'
+          ]
+        },
+        {
+          num: '11',
+          title: 'O Bambu',
+          tag: `Faixa 11 • ${albumTitle} • Lulu.Top`,
+          duration: '03:01',
+          freq: 130.81,
+          featured: false,
+          pending: false,
+          audioFile: '11) O Bambu.mp3',
+          fallbackFiles: [
+            'O Bambu.mp3',
+            'o-bambu.mp3',
+            'o_bambu.mp3'
+          ]
+        },
+        {
+          num: '12',
+          title: 'Eu na Sua Cama',
+          tag: `Faixa 12 • ${albumTitle} • Lulu.Top`,
+          duration: '03:20',
+          freq: 146.83,
+          featured: false,
+          pending: false,
+          audioFile: '12) Eu na Sua Cama.mp3',
+          fallbackFiles: [
+            'Eu na Sua Cama.mp3',
+            'eu-na-sua-cama.mp3',
+            'eu_na_sua_cama.mp3'
+          ]
+        },
+        {
+          num: '13',
+          title: 'Quem Sabe em Outras Vidas',
+          tag: `Faixa 13 • ${albumTitle} • Lulu.Top`,
+          duration: '03:25',
+          freq: 110.0,
+          featured: false,
+          pending: false,
+          audioFile: '13) Quem Sabe em Outras Vidas.mp3',
+          fallbackFiles: [
+            'Quem Sabe em Outras Vidas.mp3',
+            'quem-sabe-em-outras-vidas.mp3',
+            'quem_sabe_em_outras_vidas.mp3'
+          ]
+        },
+        {
+          num: '14',
+          title: 'Não Me Perdi',
+          tag: `Faixa 14 • ${albumTitle} • Lulu.Top`,
+          duration: '03:11',
+          freq: 123.47,
+          featured: false,
+          pending: false,
+          audioFile: '14) Não Me Perdi.mp3',
+          fallbackFiles: [
+            '14) Nao Me Perdi.mp3',
+            'Não Me Perdi.mp3',
+            'Nao Me Perdi.mp3',
+            'nao-me-perdi.mp3'
+          ]
+        },
+        {
+          num: '15',
+          title: 'Hoje, a Versão de Amanhã',
+          tag: `Faixa 15 • ${albumTitle} • Lulu.Top`,
+          duration: '03:22',
+          freq: 130.81,
+          featured: false,
+          pending: false,
+          audioFile: '15) Hoje, a Versão de Amanhã.mp3',
+          fallbackFiles: [
+            '15) Hoje, a Versao de Amanha.mp3',
+            'Hoje, a Versão de Amanhã.mp3',
+            'hoje-a-versao-de-amanha.mp3'
+          ]
+        }
+      ];
+
+      // =========================================================================
+      // 2. NOTIFICAÇÕES VISUAIS (TOAST)
+      // =========================================================================
+      let toastTimeout = null;
+      function showToast(message, tone = 'gold') {
+        const banner = document.getElementById('toastBanner');
+        const card = document.getElementById('toastCard');
+        const icon = document.getElementById('toastIcon');
+        const text = document.getElementById('toastMessage');
+        if (!banner || !card || !icon || !text) return;
+
+        text.textContent = message;
+        if (tone === 'success') {
+          card.className = 'flex items-start gap-3 rounded-2xl border border-emerald-400/50 bg-stage-900/95 px-4 py-3.5 text-sm text-emerald-100 shadow-2xl backdrop-blur-md';
+          icon.className = 'fa-solid fa-circle-check mt-0.5 text-base text-emerald-400';
+        } else if (tone === 'cyan') {
+          card.className = 'flex items-start gap-3 rounded-2xl border border-sky-400/50 bg-stage-900/95 px-4 py-3.5 text-sm text-sky-100 shadow-2xl backdrop-blur-md';
+          icon.className = 'fa-solid fa-sliders mt-0.5 text-base text-sky-400';
+        } else {
+          card.className = 'flex items-start gap-3 rounded-2xl border border-gold-400/60 bg-stage-900/95 px-4 py-3.5 text-sm text-slate-100 shadow-2xl backdrop-blur-md';
+          icon.className = 'fa-solid fa-music mt-0.5 text-base text-gold-400';
+        }
+
+        banner.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+        banner.classList.add('translate-y-0', 'opacity-100');
+
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          banner.classList.remove('translate-y-0', 'opacity-100');
+          banner.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+        }, 4200);
+      }
+
+      // =========================================================================
+      // 3. MOTOR DE ÁUDIO: VINHETA DEDICADA + FAIXAS COM CONTROLE DE SESSÃO
+      // =========================================================================
+      let audioCtx = null;
+      let activeInterval = null;
+      let vinhetaTimer = null;
+      let isVinhetaPlaying = false;
+      let currentPlayingTrackId = null;
+      let currentAudioEl = null;
+      let vinhetaSessionToken = 0;
+
+      function ensureAudioContext() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return null;
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function triggerPiseiroStep(stepIndex, rootFreq = 110) {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        const pattern = [0, 3, 6, 8, 11];
+        const semitone = pattern[stepIndex % pattern.length];
+        const freq = rootFreq * Math.pow(2, semitone / 12);
+
+        const bassOsc = ctx.createOscillator();
+        const bassGain = ctx.createGain();
+        bassOsc.type = 'triangle';
+        bassOsc.frequency.setValueAtTime(freq, now);
+        bassOsc.frequency.exponentialRampToValueAtTime(Math.max(45, freq * 0.52), now + 0.18);
+
+        bassGain.gain.setValueAtTime(0.001, now);
+        bassGain.gain.linearRampToValueAtTime(0.16, now + 0.015);
+        bassGain.gain.exponentialRampToValueAtTime(0.001, now + 0.21);
+
+        bassOsc.connect(bassGain);
+        bassGain.connect(ctx.destination);
+        bassOsc.start(now);
+        bassOsc.stop(now + 0.22);
+
+        if (stepIndex % 2 === 0) {
+          const leadOsc = ctx.createOscillator();
+          const leadGain = ctx.createGain();
+          leadOsc.type = 'sawtooth';
+          leadOsc.frequency.setValueAtTime(freq * 3, now);
+
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(1400, now);
+
+          leadGain.gain.setValueAtTime(0.001, now);
+          leadGain.gain.linearRampToValueAtTime(0.045, now + 0.02);
+          leadGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+
+          leadOsc.connect(filter);
+          filter.connect(leadGain);
+          leadGain.connect(ctx.destination);
+          leadOsc.start(now);
+          leadOsc.stop(now + 0.15);
+        }
+      }
+
+      function resetTrackButtonsUI() {
+        document.querySelectorAll('.track-play-btn').forEach((btn) => {
+          btn.innerHTML = '<i class="fa-solid fa-play text-xs ml-0.5"></i>';
+        });
+        document.querySelectorAll('.track-eq').forEach((eq) => {
+          eq.classList.remove('wave-playing');
+        });
+        currentPlayingTrackId = null;
+      }
+
+      function syncVinhetaButton(playing) {
+        isVinhetaPlaying = Boolean(playing);
+        const heroBtn = document.getElementById('heroVinhetaBtn');
+        if (!heroBtn) return;
+
+        if (isVinhetaPlaying) {
+          heroBtn.setAttribute('aria-pressed', 'true');
+          heroBtn.dataset.state = 'playing';
+          heroBtn.className = 'inline-flex items-center justify-center gap-3.5 rounded-2xl border border-rose-400/60 bg-rose-950/95 px-7 py-4 text-sm font-black uppercase tracking-[0.14em] text-rose-100 shadow-lg transition hover:bg-rose-900';
+          heroBtn.innerHTML = '<i id="heroVinhetaIcon" class="fa-solid fa-volume-xmark text-base text-rose-300"></i><span id="heroVinhetaLabel">desligar abertura do show</span>';
+        } else {
+          heroBtn.setAttribute('aria-pressed', 'false');
+          heroBtn.dataset.state = 'stopped';
+          heroBtn.className = 'gigante-pulse inline-flex items-center justify-center gap-3.5 rounded-2xl border border-gold-200/70 bg-gradient-to-r from-gold-300 via-gold-500 to-gold-600 px-7 py-4 text-sm font-black uppercase tracking-[0.14em] text-stage-950 shadow-goldIntense transition hover:brightness-110';
+          heroBtn.innerHTML = '<i id="heroVinhetaIcon" class="fa-solid fa-play text-base"></i><span id="heroVinhetaLabel">Ouvir a Abertura do Show</span>';
+        }
+      }
+
+      function resetVinhetaUI() {
+        syncVinhetaButton(false);
+      }
+
+      function setVinhetaPlayingUI() {
+        syncVinhetaButton(true);
+      }
+
+      function stopVinhetaAudio() {
+        const vinhetaEl = document.getElementById('vinhetaAudio');
+        if (vinhetaEl) {
+          try {
+            vinhetaEl.onended = null;
+            vinhetaEl.onerror = null;
+            vinhetaEl.pause();
+            vinhetaEl.currentTime = 0;
+          } catch (e) {}
+        }
+        resetVinhetaUI();
+      }
+
+      function stopAllAudio(clearTrackState = true) {
+        vinhetaSessionToken += 1;
+        if (activeInterval) {
+          clearInterval(activeInterval);
+          activeInterval = null;
+        }
+        if (vinhetaTimer) {
+          clearTimeout(vinhetaTimer);
+          vinhetaTimer = null;
+        }
+        if (currentAudioEl) {
+          try {
+            currentAudioEl.onended = null;
+            currentAudioEl.onerror = null;
+            currentAudioEl.pause();
+            currentAudioEl.currentTime = 0;
+          } catch (e) {}
+          currentAudioEl = null;
+        }
+        stopVinhetaAudio();
+        if (clearTrackState) {
+          resetTrackButtonsUI();
+        }
+      }
+
+      function playAudioFile(src, onEndedCallback, rootFreq = 110, label = 'Áudio', fallbackFiles = [], sessionToken = null) {
+        const myToken = sessionToken !== null ? sessionToken : ++vinhetaSessionToken;
+
+        if (activeInterval) {
+          clearInterval(activeInterval);
+          activeInterval = null;
+        }
+        if (vinhetaTimer) {
+          clearTimeout(vinhetaTimer);
+          vinhetaTimer = null;
+        }
+        if (currentAudioEl) {
+          try {
+            currentAudioEl.onended = null;
+            currentAudioEl.onerror = null;
+            currentAudioEl.pause();
+            currentAudioEl.currentTime = 0;
+          } catch (e) {}
+          currentAudioEl = null;
+        }
+
+        const candidates = [src, ...(Array.isArray(fallbackFiles) ? fallbackFiles : [])].filter(Boolean);
+        let attemptIndex = 0;
+
+        function startSynthFallback(failedPath) {
+          if (myToken !== vinhetaSessionToken) return;
+          if (failedPath) {
+            showToast(`MP3 não encontrado (${failedPath}). Tocando prévia rítmica de apoio.`, 'cyan');
+          }
+          let step = 0;
+          try {
+            triggerPiseiroStep(step++, rootFreq);
+            activeInterval = setInterval(() => {
+              if (myToken !== vinhetaSessionToken) {
+                clearInterval(activeInterval);
+                activeInterval = null;
+                return;
+              }
+              triggerPiseiroStep(step++, rootFreq);
+              if (step > 28) {
+                clearInterval(activeInterval);
+                activeInterval = null;
+                if (typeof onEndedCallback === 'function') onEndedCallback();
+              }
+            }, 265);
+          } catch (err) {
+            vinhetaTimer = setTimeout(() => {
+              if (myToken !== vinhetaSessionToken) return;
+              if (typeof onEndedCallback === 'function') onEndedCallback();
+            }, 6500);
+          }
+        }
+
+        function tryCandidate() {
+          if (myToken !== vinhetaSessionToken) return;
+          if (attemptIndex >= candidates.length) {
+            startSynthFallback(candidates[0] || src);
+            return;
+          }
+
+          const candidateSrc = candidates[attemptIndex++];
+          const audio = new Audio(candidateSrc);
+          audio.preload = 'auto';
+          currentAudioEl = audio;
+
+          let settled = false;
+
+          audio.addEventListener('canplay', () => {
+            if (myToken !== vinhetaSessionToken) return;
+            if (!settled) {
+              settled = true;
+              showToast(`Tocando: ${label}`, 'gold');
+            }
+          }, { once: true });
+
+          audio.addEventListener('ended', () => {
+            if (currentAudioEl === audio) {
+              currentAudioEl = null;
+            }
+            if (myToken !== vinhetaSessionToken) return;
+            if (typeof onEndedCallback === 'function') onEndedCallback();
+          }, { once: true });
+
+          audio.addEventListener('error', () => {
+            if (currentAudioEl === audio) {
+              currentAudioEl = null;
+            }
+            if (myToken !== vinhetaSessionToken || settled) return;
+            settled = true;
+            if (attemptIndex < candidates.length) {
+              tryCandidate();
+            } else {
+              startSynthFallback(candidateSrc);
+            }
+          }, { once: true });
+
+          audio.play().catch(() => {
+            if (currentAudioEl === audio) {
+              currentAudioEl = null;
+            }
+            if (myToken !== vinhetaSessionToken || settled) return;
+            settled = true;
+            if (attemptIndex < candidates.length) {
+              tryCandidate();
+            } else {
+              startSynthFallback(candidateSrc);
+            }
+          });
+        }
+
+        tryCandidate();
+      }
+
+      function startVinhetaGH() {
+        const vinhetaEl = document.getElementById('vinhetaAudio');
+        if (!vinhetaEl) return;
+
+        stopAllAudio(true);
+        const myToken = ++vinhetaSessionToken;
+        setVinhetaPlayingUI();
+
+        vinhetaEl.onended = () => {
+          if (myToken !== vinhetaSessionToken) return;
+          resetVinhetaUI();
+        };
+
+        vinhetaEl.onerror = () => {
+          if (myToken !== vinhetaSessionToken) return;
+          playAudioFile(
+            '0)vinheta-gh.mp3',
+            () => {
+              if (myToken === vinhetaSessionToken) resetVinhetaUI();
+            },
+            110.0,
+            'Abertura Oficial — O Gigante Chegou',
+            ['0) Vinheta-GH.mp3', '0)vinheta-gh.mp3'],
+            myToken
+          );
+        };
+
+        try {
+          vinhetaEl.currentTime = 0;
+        } catch (e) {}
+
+        const playPromise = vinhetaEl.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise
+            .then(() => {
+              if (myToken !== vinhetaSessionToken) {
+                try { vinhetaEl.pause(); } catch (e) {}
+                return;
+              }
+              setVinhetaPlayingUI();
+              showToast('Tocando: Abertura Oficial — O Gigante Chegou', 'gold');
+            })
+            .catch(() => {
+              if (myToken !== vinhetaSessionToken) return;
+              playAudioFile(
+                '0)vinheta-gh.mp3',
+                () => {
+                  if (myToken === vinhetaSessionToken) resetVinhetaUI();
+                },
+                110.0,
+                'Abertura Oficial — O Gigante Chegou',
+                ['0) Vinheta-GH.mp3', '0)vinheta-gh.mp3'],
+                myToken
+              );
+            });
+        }
+      }
+
+      function toggleVinhetaGH() {
+        const btn = document.getElementById('heroVinhetaBtn');
+        const currentlyPlaying = isVinhetaPlaying || btn?.dataset.state === 'playing';
+        if (currentlyPlaying) {
+          stopAllAudio(true);
+          resetVinhetaUI();
+          showToast('Abertura do show desligada.', 'cyan');
+          return;
+        }
+        startVinhetaGH();
+      }
+
+      // =========================================================================
+      // 4. RENDERIZAÇÃO DAS 15 FAIXAS DO ÁLBUM "O GIGANTE CHEGOU"
+      // =========================================================================
+      function renderTracklist() {
+        const grid = document.getElementById('tracklistGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+
+        tracks.forEach((track) => {
+          const card = document.createElement('div');
+          card.className = `group flex items-center justify-between gap-3 rounded-2xl border p-4 transition duration-300 ${
+            track.featured
+              ? 'border-gold-300/45 bg-gradient-to-r from-stage-900/95 to-stage-800/80 shadow-lg hover:border-gold-300'
+              : 'border-slate-800/90 bg-stage-900/75 hover:border-gold-400/50 hover:bg-stage-900'
+          }`;
+
+          const badgeHtml = track.featured
+            ? '<span class="rounded-full border border-gold-300/40 bg-gold-500/20 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-gold-200">Hit do Álbum</span>'
+            : '<span class="rounded-full border border-gold-500/25 bg-stage-950/90 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-300">Lulu.Top</span>';
+
+          card.innerHTML = `
+            <div class="flex min-w-0 items-center gap-3.5">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gold-300/35 bg-stage-950 font-arena text-xl tracking-wider text-gold-300 shadow-inner">
+                ${track.num}
+              </div>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="truncate text-sm font-black tracking-wide text-white sm:text-base">${track.title}</h3>
+                  ${badgeHtml}
+                </div>
+                <p class="mt-0.5 truncate text-xs text-slate-400">
+                  ${track.tag}
+                </p>
+              </div>
+            </div>
+
+            <div class="flex shrink-0 items-center gap-3">
+              <div id="eq-${track.num}" class="track-eq hidden h-6 items-center gap-1 sm:flex">
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+              </div>
+              <span class="hidden text-xs font-bold text-slate-400 sm:inline">${track.duration}</span>
+              <button
+                id="playBtn-${track.num}"
+                type="button"
+                aria-label="Reproduzir ${track.title}"
+                class="track-play-btn flex h-11 w-11 items-center justify-center rounded-xl border border-gold-200/60 bg-gradient-to-br from-gold-300 via-gold-500 to-gold-600 text-stage-950 shadow-md transition hover:scale-105 hover:brightness-110"
+              >
+                <i class="fa-solid fa-play text-xs ml-0.5"></i>
+              </button>
+            </div>
+          `;
+
+          const playBtn = card.querySelector(`#playBtn-${track.num}`);
+          const eqEl = card.querySelector(`#eq-${track.num}`);
+
+          playBtn?.addEventListener('click', () => {
+            if (currentPlayingTrackId === track.num) {
+              stopAllAudio();
+              showToast(`Pausado: ${track.title}`, 'cyan');
+              return;
+            }
+
+            stopAllAudio(true);
+            currentPlayingTrackId = track.num;
+            playBtn.innerHTML = '<i class="fa-solid fa-pause text-xs"></i>';
+            eqEl?.classList.add('wave-playing');
+
+            const onFinish = () => {
+              if (currentPlayingTrackId === track.num) {
+                playBtn.innerHTML = '<i class="fa-solid fa-play text-xs ml-0.5"></i>';
+                eqEl?.classList.remove('wave-playing');
+                currentPlayingTrackId = null;
+              }
+            };
+
+            playAudioFile(track.audioFile, onFinish, track.freq, track.title, track.fallbackFiles);
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
+      // =========================================================================
+      // 5. VÍDEO DO YOUTUBE / PALCO
+      // =========================================================================
+      function extractYoutubeId(input) {
+        if (!input) return null;
+        const trimmed = input.trim();
+        if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+
+        const match = trimmed.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+        return match ? match[1] : null;
+      }
+
+      function setupVideoShowcase() {
+        const loadBtn = document.getElementById('loadYoutubeBtn');
+        const inputEl = document.getElementById('youtubeUrlInput');
+        const overlay = document.getElementById('videoPosterOverlay');
+        const embedWrap = document.getElementById('youtubeEmbedContainer');
+        const launchBtn = document.getElementById('launchStagePreviewBtn');
+
+        launchBtn?.addEventListener('click', () => {
+          showToast('Cole o link ou ID do vídeo do YouTube abaixo para exibir no palco.', 'gold');
+          inputEl?.focus();
+        });
+
+        loadBtn?.addEventListener('click', () => {
+          const id = extractYoutubeId(inputEl?.value || '');
+          if (!id) {
+            showToast('Insira um link ou ID válido de vídeo do YouTube (11 caracteres).', 'cyan');
+            return;
+          }
+          if (!overlay || !embedWrap) return;
+
+          embedWrap.innerHTML = `
+            <iframe
+              class="h-full w-full border-0"
+              src="https://www.youtube.com/embed/${id}?rel=0&modestbranding=1"
+              title="Vídeo Oficial — Gustavo Henrique O Gigante"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          `;
+          overlay.classList.add('hidden');
+          embedWrap.classList.remove('hidden');
+          showToast('Vídeo carregado no player de palco!', 'success');
+        });
+      }
+
+      // =========================================================================
+      // 6. GERADOR DE PROPOSTA PARA WHATSAPP (ACORDECO)
+      // =========================================================================
+      function copyTextFallback(text) {
+        try {
+          const tempArea = document.createElement('textarea');
+          tempArea.value = text;
+          tempArea.setAttribute('readonly', '');
+          tempArea.style.position = 'fixed';
+          tempArea.style.left = '-9999px';
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempArea);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function setupBookingForm() {
+        const form = document.getElementById('bookingForm');
+        const submitBtn = document.getElementById('submitBookingBtn');
+        const submitIcon = document.getElementById('submitBookingIcon');
+        const submitLabel = document.getElementById('submitBookingLabel');
+        const clearBtn = document.getElementById('clearProposalBtn');
+        const copyAgainBtn = document.getElementById('copyAgainBtn');
+        const outputWrap = document.getElementById('proposalOutputWrap');
+        const outputText = document.getElementById('proposalText');
+
+        let latestMessage = '';
+
+        form?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+
+          const name = document.getElementById('contractorName')?.value.trim() || '';
+          const phone = document.getElementById('contractorPhone')?.value.trim() || '';
+          const email = document.getElementById('contractorEmail')?.value.trim() || '';
+          const city = document.getElementById('eventCity')?.value.trim() || '';
+          const dateVal = document.getElementById('eventDate')?.value || 'A combinar';
+          const formatVal = document.getElementById('eventFormat')?.value || '';
+          const notes = document.getElementById('eventNotes')?.value.trim() || 'Sem observações adicionais.';
+
+          latestMessage =
+`Olá, equipe AcordEco! Gostaria de solicitar proposta para o show de *Gustavo Henrique — O Gigante* (Álbum *"O Gigante Chegou"*).
+
+• *Contratante / Empresa:* ${name}
+• *WhatsApp:* ${phone}
+• *E-mail:* ${email}
+• *Cidade / UF:* ${city}
+• *Data Pretendida:* ${dateVal}
+• *Formato:* ${formatVal}
+• *Observações:* ${notes}
+
+Site oficial: www.ogigantegustavohenrique.com.br
+Repertório: www.lulutop.com.br
+Gestão: www.acordeco.com.br`;
+
+          if (outputText && outputWrap) {
+            outputText.textContent = latestMessage;
+            outputWrap.classList.remove('hidden');
+          }
+
+          const copied = copyTextFallback(latestMessage);
+          const endpoint = (form.getAttribute('action') || '').trim();
+
+          if (!endpoint || endpoint.includes('SEU_ID_FORMSPREE')) {
+            showToast(
+              copied
+                ? 'Proposta copiada! Substitua SEU_ID_FORMSPREE no index.html para ativar o envio por e-mail.'
+                : 'Proposta gerada abaixo. Substitua SEU_ID_FORMSPREE no index.html para enviar pelo Formspree.',
+              'cyan'
+            );
+            return;
+          }
+
+          if (submitBtn) submitBtn.disabled = true;
+          if (submitIcon) submitIcon.className = 'fa-solid fa-spinner fa-spin';
+          if (submitLabel) submitLabel.textContent = 'Enviando...';
+
+          try {
+            const payload = new FormData(form);
+            payload.set('mensagem_formatada', latestMessage);
+
+            const response = await fetch(endpoint, {
+              method: 'POST',
+              body: payload,
+              headers: {
+                'Accept': 'application/json'
+              }
+            });
+
+            if (response.ok) {
+              form.reset();
+              showToast(
+                copied
+                  ? 'Proposta enviada pelo Formspree e copiada para o WhatsApp!'
+                  : 'Proposta enviada com sucesso pelo Formspree!',
+                'success'
+              );
+            } else {
+              const errData = await response.json().catch(() => null);
+              const errMsg = errData?.errors?.[0]?.message || 'Não foi possível enviar pelo Formspree. Verifique o ID do formulário.';
+              showToast(errMsg, 'cyan');
+            }
+          } catch (err) {
+            showToast(
+              copied
+                ? 'Sem conexão no envio direto, mas a proposta foi copiada para você colar no WhatsApp!'
+                : 'Erro de rede ao tentar enviar pelo Formspree.',
+              'cyan'
+            );
+          } finally {
+            if (submitBtn) submitBtn.disabled = false;
+            if (submitIcon) submitIcon.className = 'fa-solid fa-paper-plane';
+            if (submitLabel) submitLabel.textContent = 'Solicitar Proposta e Copiar';
+          }
+        });
+
+        copyAgainBtn?.addEventListener('click', () => {
+          if (!latestMessage) return;
+          copyTextFallback(latestMessage);
+          showToast('Texto copiado novamente para a área de transferência!', 'success');
+        });
+
+        clearBtn?.addEventListener('click', () => {
+          form?.reset();
+          latestMessage = '';
+          if (outputWrap) outputWrap.classList.add('hidden');
+          if (outputText) outputText.textContent = '';
+          showToast('Formulário limpo.', 'cyan');
+        });
+      }
+
+      // =========================================================================
+      // 7. MENU MOBILE E INICIALIZAÇÃO
+      // =========================================================================
+      function setupNavigation() {
+        const menuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn?.addEventListener('click', () => {
+          mobileMenu?.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu?.classList.add('hidden');
+          });
+        });
+      }
+
+      function scrollToTargetWithHeaderOffset(hash, smooth = true) {
+        if (!hash || hash === '#') return;
+        const target = document.querySelector(hash);
+        if (!target) return;
+
+        const headerEl = document.querySelector('header');
+        const headerHeight = headerEl ? Math.ceil(headerEl.getBoundingClientRect().height) : 120;
+        const extraGap = 12;
+        const targetTop = target.getBoundingClientRect().top + window.scrollY - headerHeight - extraGap;
+
+        window.scrollTo({
+          top: Math.max(0, targetTop),
+          behavior: smooth ? 'smooth' : 'auto'
+        });
+      }
+
+      function setupAnchorOffsets() {
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener('click', (e) => {
+            const href = anchor.getAttribute('href');
+            if (!href || href === '#') return;
+            const target = document.querySelector(href);
+            if (!target) return;
+
+            e.preventDefault();
+            if (history.pushState) {
+              history.pushState(null, '', href);
+            } else {
+              window.location.hash = href;
+            }
+            scrollToTargetWithHeaderOffset(href, true);
+          });
+        });
+
+        window.addEventListener('hashchange', () => {
+          if (window.location.hash) {
+            scrollToTargetWithHeaderOffset(window.location.hash, true);
+          }
+        });
+
+        if (window.location.hash) {
+          setTimeout(() => {
+            scrollToTargetWithHeaderOffset(window.location.hash, false);
+          }, 60);
+        }
+      }
+
+      function initPage() {
+        renderTracklist();
+        setupVideoShowcase();
+        setupBookingForm();
+        setupNavigation();
+        setupAnchorOffsets();
+        document.getElementById('heroVinhetaBtn')?.addEventListener('click', toggleVinhetaGH);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initPage, { once: true });
+      } else {
+        initPage();
+      }
+    })();
+  </script>
+</body>
+</html>
